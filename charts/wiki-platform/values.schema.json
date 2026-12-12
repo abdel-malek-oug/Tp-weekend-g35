@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "replicaCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "image": {
+      "properties": {
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ingress": {
+      "properties": {
+        "host": {
+          "type": "string",
+          "pattern": "^[a-z0-9.-]+$"
+        }
+      }
+    }
+  }
+}

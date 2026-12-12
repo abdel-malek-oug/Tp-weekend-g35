@@ -1,0 +1,40 @@
+replicaCount: 1
+
+image:
+  tag: "2.5"
+
+ha: false
+
+ingress:
+  host: wiki-staging.tp.local
+
+postgresql:
+  enabled: true
+  auth:
+    username: wiki
+    database: wiki
+    existingSecret: wiki-db
+    secretKey: password
+  persistence:
+    size: 1Gi
+    storageClass: local-path
+
+externalDatabase:
+  host: ""
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+backup:
+  enabled: false
+  schedule: "0 2 * * *"
+  retentionDays: 7
+  storageSize: 2Gi
+
+networkPolicy:
+  enabled: false
