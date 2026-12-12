@@ -14,5 +14,3 @@ backup:
 
 networkPolicy:
   enabled: true
-image:
-  tag: "2.5-hotfix"
