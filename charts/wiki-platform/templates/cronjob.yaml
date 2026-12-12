@@ -38,4 +38,27 @@ spec:
             - name: backup
               persistentVolumeClaim:
                 claimName: {{ include "wiki-platform.fullname" . }}-backup
+
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "wiki-platform.fullname" . }}-backup-init
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: init-backup
+          image: postgres:16-alpine
+          command: ["sh", "-c", "ls -la /backup"]
+          volumeMounts:
+            - name: backup
+              mountPath: /backup
+      volumes:
+        - name: backup
+          persistentVolumeClaim:
+            claimName: {{ include "wiki-platform.fullname" . }}-backup
 {{- end }}
