@@ -18,7 +18,6 @@ spec:
         db-access: "true"
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
-        wiki-revision: "2"
     spec:
       initContainers:
         - name: wait-db
