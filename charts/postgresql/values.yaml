@@ -1,0 +1,21 @@
+image:
+  repository: postgres
+  tag: ""
+
+auth:
+  username: postgres
+  database: postgres
+  existingSecret: ""
+  secretKey: password
+
+persistence:
+  size: 1Gi
+  storageClass: local-path
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
